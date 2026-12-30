@@ -1,0 +1,221 @@
+{
+  "info": {
+    "name": "Day 2 – Employee API CRUD",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5080"
+    },
+    {
+      "key": "employeeId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "GET all employees",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/employees"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Returns an array\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/employees",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeName\": \"Meena\",\n  \"salary\": 45000,\n  \"departmentId\": 1,\n  \"joiningDate\": \"2024-06-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () { pm.response.to.have.status(201); });",
+              "const body = pm.response.json();",
+              "pm.test(\"Employee created\", function () { pm.expect(body.employeeId).to.be.a(\"number\"); pm.expect(body.employeeName).to.eql(\"Meena\"); pm.expect(body.salary).to.eql(45000); pm.expect(pm.response.headers.get(\"Location\")).to.include(\"/api/employees/\"); });",
+              "if (pm.response.code === 201 && body.employeeId) pm.collectionVariables.set(\"employeeId\", String(body.employeeId));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET employee by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/employees/{{employeeId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Returns created employee\", function () { pm.expect(pm.response.json().employeeId).to.eql(Number(pm.collectionVariables.get(\"employeeId\"))); pm.expect(pm.response.json().employeeName).to.eql(\"Meena\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT employee",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/employees/{{employeeId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeName\": \"Meena\",\n  \"salary\": 52000,\n  \"departmentId\": 1,\n  \"joiningDate\": \"2024-06-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Salary updated\", function () { pm.expect(pm.response.json().salary).to.eql(52000); pm.expect(pm.response.json().employeeId).to.eql(Number(pm.collectionVariables.get(\"employeeId\"))); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET updated employee",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/employees/{{employeeId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Update persisted\", function () { pm.expect(pm.response.json().salary).to.eql(52000); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE employee",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/employees/{{employeeId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 204\", function () { pm.response.to.have.status(204); });",
+              "pm.test(\"No response body\", function () { pm.expect(pm.response.text()).to.eql(\"\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET deleted employee",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/employees/{{employeeId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST invalid employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/employees",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeName\": \"Meena\",\n  \"salary\": -10,\n  \"departmentId\": 1,\n  \"joiningDate\": \"2024-06-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Validation errors returned\", function () { pm.expect(pm.response.json()).to.have.property(\"errors\"); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
