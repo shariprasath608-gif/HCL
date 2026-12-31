@@ -1,0 +1,29 @@
+@base = https://localhost:7243
+@accessToken = PASTE_ACCESS_TOKEN
+
+### Register user
+POST {{base}}/api/auth/register
+Content-Type: application/json
+
+{"email":"student@example.com","password":"REPLACE_WITH_STRONG_PASSWORD"}
+
+### Login
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{"email":"student@example.com","password":"REPLACE_WITH_STRONG_PASSWORD"}
+
+### Read products
+GET {{base}}/api/products
+Authorization: Bearer {{accessToken}}
+
+### Admin access
+GET {{base}}/api/access/admin
+Authorization: Bearer {{accessToken}}
+
+### Create product - use Admin access token
+POST {{base}}/api/products
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{"name":"Rice","price":80,"stock":25,"categoryId":1}
