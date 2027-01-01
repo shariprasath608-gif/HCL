@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Taskflow | JavaScript Task Manager</title><link rel="stylesheet" href="styles.css"><script src="app.js" type="module"></script></head>
+<body>
+<header class="site-header"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">✓</span> Taskflow</a></header>
+<main>
+<section class="page-heading"><p class="eyebrow">YOUR WORKSPACE</p><h1>Make today count.</h1><p>Plan, track and complete your tasks.</p></section>
+<section class="stats" aria-label="Task overview">
+<article class="stat"><span>Total tasks</span><strong id="total">0</strong></article>
+<article class="stat"><span>In progress</span><strong id="open">0</strong></article>
+<article class="stat"><span>Completed</span><strong id="completed">0</strong></article>
+</section>
+<section class="panel"><h2>Add a task</h2><form id="task-form" class="add-form">
+<div><label for="title">Task title</label><input id="title" name="title" required maxlength="100" placeholder="What needs doing?"></div>
+<div><label for="priority">Priority</label><select id="priority" name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+<button class="primary-btn" type="submit">Add task</button></form><p id="message" role="status" class="message"></p></section>
+<section aria-labelledby="list-heading"><div class="list-heading"><h2 id="list-heading">Task list</h2><div class="filters" aria-label="Filter tasks">
+<button data-filter="all" aria-pressed="true" class="active">All</button><button data-filter="open" aria-pressed="false">Open</button><button data-filter="completed" aria-pressed="false">Completed</button></div></div>
+<div id="tasks"></div></section>
+</main><footer>Taskflow · Day 5 JavaScript practice</footer></body></html>
